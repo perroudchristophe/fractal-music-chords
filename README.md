@@ -8,6 +8,8 @@
 
 Ce projet a été **vibe codé avec ChatGPT et Codex**. Les fonctionnalités ont été développées au fil des échanges, à partir d’exemples musicaux et d’essais à la guitare. L’application fonctionne entièrement dans le navigateur, sans compte ni appel à une IA.
 
+> Fractale est un outil indépendant d’exploration de la théorie musicale. Il s’appuie sur les principes établis de l’harmonie fonctionnelle, des emprunts modaux et des substitutions d’accords. Fractale n’est affilié à aucun éditeur de ressources pédagogiques musicales et ne bénéficie de l’approbation d’aucun d’entre eux.
+
 ### Premier essai en do mineur
 
 1. Garde **Cm** au centre et sélectionne **Triades** en haut.
@@ -63,6 +65,8 @@ Le HTML, le CSS et le JavaScript sont réunis dans ce fichier. Les diagrammes ut
 **What chord could come after Cm?** Fractale lets you hear several answers, try them on a guitar fretboard and turn them into a progression you can export as MIDI.
 
 This project was **vibe coded with ChatGPT and Codex**. Musical examples and guitar practice shaped the app through successive rounds of conversation and testing. It runs entirely in your browser without an account or an AI service.
+
+> Fractale is an independently developed music theory exploration tool based on established principles of functional harmony, modal interchange and chord substitution. It is not affiliated with or endorsed by any third-party music education publisher.
 
 The interface is in French. The guide below uses the labels you’ll see on screen.
 
