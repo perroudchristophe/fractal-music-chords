@@ -10,6 +10,14 @@ Ce projet a été **vibe codé avec ChatGPT et Codex**. Les fonctionnalités ont
 
 > Fractale est un outil indépendant d’exploration de la théorie musicale. Il s’appuie sur les principes établis de l’harmonie fonctionnelle, des emprunts modaux et des substitutions d’accords. Fractale n’est affilié à aucun éditeur de ressources pédagogiques musicales et ne bénéficie de l’approbation d’aucun d’entre eux.
 
+### Licence
+
+© 2026 Christophe Perroud · [Licence non commerciale de Fractale](./LICENSE)
+
+Le code est consultable, modifiable et partageable gratuitement à des fins non commerciales, sous les conditions de la licence. La revente de l’application, y compris d’une version modifiée, et la monétisation de son accès nécessitent une autorisation écrite préalable.
+
+**Tu peux vendre ta musique.** Tu peux utiliser Fractale pour des projets professionnels, y compris pour des clients, et commercialiser tes compositions, enregistrements et exports MIDI sans redevance ni obligation de citer Fractale. Les droits des tiers restent applicables.
+
 ### Premier essai en do mineur
 
 1. Garde **Cm** au centre et sélectionne **Triades** en haut.
@@ -69,6 +77,14 @@ This project was **vibe coded with ChatGPT and Codex**. Musical examples and gui
 > Fractale is an independently developed music theory exploration tool based on established principles of functional harmony, modal interchange and chord substitution. It is not affiliated with or endorsed by any third-party music education publisher.
 
 The interface is in French. The guide below uses the labels you’ll see on screen.
+
+### License
+
+© 2026 Christophe Perroud · [Fractale Noncommercial Software License](./LICENSE)
+
+You may study, modify and share the source code free of charge for noncommercial purposes under the license terms. Selling the app, including modified versions, or monetizing access requires prior written permission.
+
+**You can sell your music.** You may use Fractale for professional projects, including client work, and sell your compositions, recordings and MIDI exports without royalties or credit to Fractale. Third-party rights still apply.
 
 ### Start in C minor
 

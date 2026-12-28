@@ -1,0 +1,53 @@
+Fractale Noncommercial Software License 1.0
+Copyright © 2026 Christophe Perroud
+
+1. Scope
+
+This license covers Fractale and its accompanying documentation (the
+"Software") to the extent that Christophe Perroud (the "Licensor") holds
+the relevant rights. Third-party materials remain subject to their own
+terms. This license does not limit rights granted by applicable law.
+
+2. Noncommercial use and sharing
+
+Subject to these terms, the Licensor grants you a worldwide, royalty-free,
+non-exclusive right to use, study, copy, modify, host and distribute the
+Software for noncommercial purposes. These include personal study, hobby
+projects and teaching by educational institutions as part of their
+educational mission.
+
+You may share original or modified copies only free of charge. Include
+this license and the copyright notice with each copy, identify changes
+you make, and distribute modified versions under these same terms.
+Do not imply that the Licensor endorses your version.
+
+3. Commercial restrictions
+
+Except as expressly permitted in section 4, use for commercial advantage
+or monetary compensation requires separate prior written permission from
+the Licensor. In particular, you may not sell, rent, license for a fee,
+bundle with a paid product, or monetize access to the Software or a
+modified version. This includes subscriptions, paid hosted services and
+ad-supported distribution. These restrictions also apply to unmodified
+copies and to educational institutions distributing the Software.
+
+4. Music and MIDI exception
+
+You may use Fractale in professional music production and performance,
+including paid work for clients. You may create, edit, perform, publish,
+license, distribute and sell your compositions, arrangements, recordings
+and MIDI exports made with Fractale, without payment to or attribution of
+the Licensor. These outputs need not carry this license.
+
+This permission does not cover distributing the Software itself as part
+of an output, or granting others access to it as a commercial service.
+The Licensor claims no rights in your music merely because you used
+Fractale. You remain responsible for any third-party rights in your work.
+
+5. Warranty and liability
+
+The Software is provided as is, without warranties of any kind. To the
+extent permitted by applicable law, the Licensor is not liable for loss
+or damage arising from use of the Software.
+
+Project: https://github.com/perroudchristophe/fractal-music-chords
