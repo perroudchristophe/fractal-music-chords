@@ -1,0 +1,216 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fractale · Explorateur harmonique</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#edf2ff;background:#0b0e16;font:16px system-ui,sans-serif;--mint:#89f5ce;--edge:#282d3d;--dim:#a7b1c8}body,main{display:grid}body{grid-template-columns:minmax(0,1fr);min-height:100dvh;grid-template-rows:auto 1fr auto}header,footer,aside{background:#111520}header,.row,nav,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 2vw;border-bottom:1px solid var(--edge);gap:18px}strong{font-size:23px;letter-spacing:-1px}button,select,input{background:#1a2030;color:inherit;border:1px solid #30374a;font:500 14px system-ui;border-radius:9px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.4;cursor:default}.primary{background:var(--mint);color:#0a2220;font-weight:700}nav{background:#080c14;padding:4px;border-radius:11px;gap:0}nav button{background:none;border:none;color:var(--dim)}.active{background:#293044;color:white}.sp{margin-left:auto}main{grid-template-columns:minmax(0,1fr) 330px;min-height:560px}.map{position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#21394948,transparent 65%),radial-gradient(#788aba22 .8px,transparent 1px) 0 0/20px 20px}#graph{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}text{fill:currentColor;text-anchor:middle;dominant-baseline:central;pointer-events:none}.node{cursor:pointer;outline:none}.node:hover rect,.node:focus rect,.sel rect{fill:currentColor}.node:hover text,.node:focus text,.sel text{fill:#0a101a}.bar{position:absolute;left:16px;bottom:13px;gap:4px}.bar button{padding:6px 11px}.hint{position:absolute;right:16px;bottom:19px;font-size:13px;color:var(--dim);pointer-events:none}aside{border-left:1px solid var(--edge);padding:24px;display:flex;flex-direction:column;gap:16px}small{font:600 12px system-ui;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim)}h1{font-size:42px;letter-spacing:-2px;margin:0}p{margin:0;line-height:1.5;color:#bbc5da;font-size:15px}hr{border:0;border-top:1px solid var(--edge);width:100%;margin:3px 0}.notes span{padding:6px 10px;background:#222a3a;border-radius:6px;font-weight:600}.notes span.same{color:var(--mint);background:#193330}#detail{display:grid;gap:12px}.actions button{flex:1}#neck{width:100%}footer{border-top:1px solid var(--edge);padding:15px 2vw 18px}#track{display:flex;overflow:auto;gap:9px;margin-top:12px;min-height:54px;background:repeating-linear-gradient(90deg,#171d2a 0 94px,transparent 94px 102px);border-radius:9px}#track button{min-width:93px;font-size:18px;background:#222b3d}#track .playing{background:var(--mint);color:black}input{width:68px}dialog{background:#161b2a;color:white;border:1px solid #434960;border-radius:16px;max-width:min(460px,94vw);padding:26px}dialog::backdrop{background:#030611bc}dialog p{margin:14px 0}label{color:var(--dim);font-size:14px}#family{max-width:190px}
+@media(max-width:1000px){main{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--edge);display:grid;grid-template-columns:1fr 1fr}.map{height:66vw;min-height:440px}header{gap:9px}.hint{display:none}}
+@media(max-width:650px){header{padding:10px}strong{font-size:20px}nav{order:5}#family{order:6;max-width:42%}button,select{padding:8px}aside{display:flex;padding:17px}.map{height:108vw;min-height:390px}.bar{bottom:6px;left:6px}footer{padding:13px}.row{gap:7px}#neck{max-width:350px}}
+#volume{accent-color:var(--mint);padding:0;width:92px}header{gap:12px}aside{padding:19px}main{grid-template-columns:minmax(0,1fr) 304px}.hint{font-size:12px}.map{min-height:570px}#detail{align-content:start}
+@media(max-width:1100px){main{grid-template-columns:1fr}.map{height:68vw}aside{display:grid;grid-template-columns:1fr 1fr;gap:24px}#neck{max-height:150px}}
+@media(max-width:760px){.map{min-height:0;height:64vh}aside{display:block}#detail{margin-bottom:17px}header{gap:6px}#family{max-width:47%;order:0}#volume{width:58px}#instrument{max-width:155px}.hint{display:none}header label.row{order:4}#graph{height:calc(100% - 40px)}}
+</style>
+<header><div class="row"><svg width="34" height="36" viewBox="-20 -20 40 40" id="logo"></svg><strong>Fractale</strong></div>
+<select id="instrument" aria-label="Instrument"><option>Piano électrique</option><option>Piano feutré</option><option>Guitare nylon</option></select><label class="row">Volume <input type="range" id="volume" value="78" aria-label="Volume"></label><select id="family" aria-label="Famille de modes"></select>
+<div class="row sp"><select id="root" aria-label="Fondamentale"></select><select id="quality" aria-label="Qualité"></select><button id="help" aria-label="Aide">?</button></div></header>
+<main><section class="map"><svg id="graph" viewBox="-570 -380 1140 760"></svg><div class="bar"><button id="back" title="Centre précédent">↶</button><button id="minus">−</button><button id="fit">Centrer</button><button id="plus">+</button></div><div class="hint">Clic pour écouter · Double-clic pour explorer</div></section>
+<aside><div id="detail"></div><div><hr><div class="row" style="margin:16px 0 6px"><small>Guitare</small><select id="tune" class="sp"><option>Standard</option><option>Drop D</option><option>Drop C</option><option>7 cordes</option></select></div><svg id="neck"></svg><p id="fret"></p></div></aside></main>
+<footer><div class="row"><small>Progression</small><button id="play" class="primary">▶ Lire</button><label><input type="number" id="tempo" min="30" max="260" value="96"> BPM</label><select id="beats" aria-label="Temps par accord"><option value="4">4 temps</option><option value="2">2 temps</option><option value="1">1 temps</option></select><button id="undo" class="sp">Annuler</button><button id="clear">Vider</button><button id="midi">↓ MIDI</button></div><div id="track"></div></footer>
+<dialog id="guide"><strong>Explorer la fractale</strong><p>Choisis la fondamentale et la qualité en haut. À gauche, chaque branche harmonise une gamme sur cette fondamentale. Le symbole * indique que l’accord de tonique du mode diffère du centre. Clique sur le nom du mode pour entendre sa tonique.</p><p>En bas, les cadences se lisent de gauche à droite. Clique sur leur titre pour écouter les trois accords. À droite, les substitutions proposent des réharmonisations du centre. Essaie G7 pour travailler les dominantes.</p><p>Clique sur un accord pour écouter. Double-clique ou utilise « Explorer » pour déployer ses propres branches. Déplace la carte en la faisant glisser et zoome à la molette.</p><p>Ajoute des accords ou un chemin entier à la progression. Clique sur une case pour l’entendre. Les notes communes sont en vert. Les trois instruments sont synthétisés localement. Le MIDI contient les notes, à jouer avec le son de ton choix. Le manche montre toutes les positions des notes sur 12 cases. Les noms utilisent les équivalents avec bémols. L’export MIDI reprend le tempo et les renversements de la lecture.</p><button class="primary" onclick="this.parentNode.close()">Compris</button></dialog>
+<script>
+const $=id=>document.getElementById(id),N='C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' '),mod=n=>(n%12+12)%12,
+Q={'':[0,4,7],m:[0,3,7],maj7:[0,4,7,11],m7:[0,3,7,10],7:[0,4,7,10],'ø7':[0,3,6,10],'°':[0,3,6],'°7':[0,3,6,9],'+':[0,4,8],'mMaj7':[0,3,7,11],'+maj7':[0,4,8,11],6:[0,4,7,9],m6:[0,3,7,9],9:[0,4,7,10,14],m9:[0,3,7,10,14],maj9:[0,4,7,11,14],'7♭9':[0,4,7,10,13],'7♯9':[0,4,7,10,15],'7♯11':[0,4,7,10,18],13:[0,4,10,14,21],'7sus4':[0,5,7,10],sus2:[0,2,7],sus4:[0,5,7]},
+ch=(r,q='')=>({r:mod(r),q}),name=c=>N[c.r]+c.q,notes=c=>Q[c.q].map(n=>mod(c.r+n)),colors=['#70e8d1','#8ebaff','#c39aff','#ff91bb','#ffb379','#e0df83','#83df99'],
+families=['Modes parallèles','Gamme majeure','Mineur harmonique','Mineur mélodique'],
+scales=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,11],[0,2,3,5,7,9,11]],
+titles=[['Ionien','Dorien','Phrygien','Lydien','Mixolydien','Éolien','Locrien'],['Min. harm.','Locrien ♮6','Ionien ♯5','Dorien ♯4','Phr. dominant','Lydien ♯2','Ultra-locrien'],['Min. mél.','Dorien ♭2','Lydien ♯5','Lydien ♭7','Mixolydien ♭6','Locrien ♮2','Altéré']]
+let center=ch(0,'m'),historyList=[],track=[],pick,groups,zoom=1,x=0,y=0
+function options(id,list){$(id).innerHTML=list.map((l,i)=>'<option value="'+i+'">'+(l||'Majeur')+'</option>').join('')}
+options('root',N);options('quality',Object.keys(Q));options('family',families)
+function mode(s,i){
+ let a=scales[s],d=j=>mod(a[(i+j)%7]-a[i]),arr=[]
+ for(let k=0;k<7;k++){
+ let v=[0,2,4,6].slice(0,Q[center.q].length>3?4:3).map(t=>mod(d(k+t)-d(k)))
+ let q=Object.keys(Q).find(q=>String(Q[q])===String(v))
+ if(q===undefined)throw Error(v)
+ arr.push(ch(center.r+d(k),q))}
+ return {title:titles[s][i],items:arr,desc:'Gamme de '+N[center.r]+' · '+a.map((_,k)=>N[mod(center.r+d(k))]).join('  ')+'.'}}
+function build(view){
+ let r=center.r,q=center.q,min=Q[q].includes(3)&&!Q[q].includes(4),dom=Q[q].includes(4)&&Q[q].includes(10),c=(d,t)=>ch(r+d,t),g=(title,desc,...items)=>({title,desc,items})
+ if(!view){let f=+$('family').value;return f?titles[f-1].map((_,i)=>mode(f-1,i)):(min?[[0,1],[0,2],[0,5],[1,0],[2,0],[2,1]]:[[0,0],[0,3],[0,4],[1,4],[2,3],[2,4]]).map(a=>mode(...a))}
+ if(view===1)return [
+ g('II – V – I','La préparation classique. En mineur, le II est demi-diminué et le V reçoit une neuvième mineure.',c(2,min?'ø7':'m7'),c(7,min?'7♭9':'7'),center),
+ g('Triton','Le substitut du V7 partage son triton et descend d’un demi-ton vers la cible.',c(2,min?'ø7':'m7'),c(1,'7'),center),
+ g('Backdoor','Le IV mineur mène au ♭VII7 puis à la cible. Classique en majeur, ici transposable en mineur.',c(5,'m7'),c(10,'7'),center),
+ g('Diminué','Le diminué de sensible reprend les quatre notes du V7♭9 sans sa fondamentale.',c(2,min?'ø7':'m7'),c(11,'°7'),center),
+ g('V du V','Une dominante secondaire prépare le V. Les basses descendent par quintes.',c(2,'7'),c(7,'7'),center),
+ g('Approche','Glissement chromatique parallèle depuis le demi-ton supérieur ou inférieur.',c(1,q),c(11,q),center)]
+ return [
+ dom?g('Triton','À la place de '+name(center)+', conserve la tierce et la septième en inversant leurs rôles. Résolution suggérée vers '+N[mod(r+5)]+'.',c(6,'7'),c(6,'9'),c(6,'7♯11')):
+ g('Relative','Accords apparentés par tierce, avec plusieurs notes communes. La basse change la fonction perçue.',c(min?3:9,min?'':'m'),c(min?3:9,min?'maj7':'m7'),c(min?8:4,min?'maj7':'m7')),
+ dom?g('Sans basse','Sur la basse du centre, ces accords suggèrent une dominante enrichie sans répéter sa fondamentale.',c(4,'°7'),c(4,'ø7'),c(10,'maj7')):
+ g('Enrichir','Conserve la fondamentale et essaie une autre couleur de tonique.',c(0,min?'m6':'6'),c(0,min?'m7':'maj7'),c(0,min?'m9':'maj9')),
+ g('Médiantes','Déplacement par tierce chromatique, à couleur majeure ou mineure constante.',...[3,4,8,9].map(d=>c(d,min?'m':''))),
+ g('Parallèle','Change de mode ou suspends la tierce tout en gardant la même basse.',c(0,min?'':'m'),c(0,min?'maj7':'m7'),c(0,'sus4'),c(0,'sus2')),
+ g('Dominante','Transforme le centre en dominante de '+N[mod(r+5)]+' et compare ses tensions.',...[ '7','7♭9','7♯9','13'].map(t=>c(0,t))),
+ g('Pivots','Ces accords partagent au moins deux notes avec le centre. Essaie-les pour bifurquer vers une nouvelle tonalité.',...Array.from({length:12},(_,d)=>c(d,min?'7':'m7')).filter(a=>a.r!==r&&notes(a).filter(n=>notes(center).includes(n)).length>=2).slice(0,5))]
+}
+const svg=$('graph'),pt=(a,r)=>[r*Math.cos(a)*1.41,r*Math.sin(a)],pi=Math.PI
+$('logo').innerHTML=colors.slice(0,6).map((col,i)=>'<g transform="rotate('+i*60+')"><path d="M0 0V-14M0 -6L-5 -11M0 -6L5 -11" fill="none" stroke="'+col+'" stroke-width="2"/><circle cy="-15" r="2.4" fill="'+col+'"/></g>').join('')
+function draw(){
+ groups=[0,2,1].flatMap(kind=>build(kind).map((g,k)=>({...g,kind,k})))
+ let nodes='',paths='',n=groups.filter(g=>g.kind===0).length
+ function curve(x,y,u,v,col,w=1.65,op=.64){
+ let t=(u-x)*.51
+ paths+='<path d="M'+x+' '+y+' C'+(x+t)+' '+y+' '+(u-t)+' '+v+' '+u+' '+v+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" opacity="'+op+'"/>'}
+ function box(x,y,label,col,id,w,h,size=17){
+ nodes+='<g class="node" tabindex="0" role="button" data-id="'+id+'" transform="translate('+x+','+y+')" color="'+col+'"><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="'+h/2+'" fill="#101722" stroke="currentColor" stroke-opacity=".78"/><text font-size="'+size+'" font-weight="600">'+label+'</text></g>'}
+ function title(x,y,t,c){nodes+='<text x="'+x+'" y="'+y+'" color="'+c+'" font-size="16" font-weight="700" letter-spacing="3">'+t+'</text>'}
+ title(-342,-349,'MODES',colors[0]);title(342,-349,'SUBSTITUTIONS',colors[3]);title(0,159,'CADENCES JAZZ',colors[4])
+ function split(x,y,u,v,d,c){
+ if(!d){paths+='<circle cx="'+x+'" cy="'+y+'" r="2" fill="'+c+'"/>';return}
+ for(let s of [-1,1]){let a=u*.74-s*v*.55,b=v*.74+s*u*.55;curve(x,y,x+a,y+b,c,1.25);split(x+a,y+b,a*.72,b*.72,d-1,c)}}
+ for(let s of [-1,1]){
+ curve(0,-66,s*116,-113,s<0?colors[0]:colors[3],3)
+ curve(0,-66,s*145,239,colors[4],2.4)
+ split(0,-117,s*15,-40,4,s<0?colors[0]:colors[3])
+ }
+ groups.forEach((g,i)=>{
+ let {kind,k}=g,jazz=kind===1,left=!kind||jazz&&k<3,s=left?-1:1,
+ col=g.col=jazz?['#ffd18b','#ffac76','#ffc48d'][k%3]:kind?['#e6a7ff','#ef99c6','#cda4ff','#ffafbd','#df99ff','#ffa0ba'][k]:['#71ead3','#89bdff','#86dfef','#90ebc0','#92b6ff','#76e6dc','#b5cdfa'][k],
+ y=jazz?201+k%3*53:-294+(k+.5)*423/(kind?6:n)-36,
+ hub=s*(jazz?222:225+14*Math.cos(k*1.12)),label=g.title+(!kind&&name(g.items[0])!==name(center)?' *':'')
+ curve(s*(jazz?145:116),jazz?239:-113,hub,y,col,1.9)
+ box(hub,y,label,col,i+'-0',jazz?147:152,34,16)
+ let items=kind?g.items:g.items.slice(1),rows=items.length>3?2:1,cols=Math.ceil(items.length/rows)
+ items.forEach((c,j)=>{
+ let row=Math.floor(j/cols),count=Math.min(cols,items.length-row*cols),X=s*446+(j%cols-(count-1)/2)*76,Y=y+(row-(rows-1)/2)*30
+ if(!jazz)curve(hub,y,X,Y,col,1.35,.53)
+ else if(!j){curve(hub,y,s*446,Y,col);curve(s*446,Y,s*522,Y,col)}
+ if(jazz&&j<2)nodes+='<text x="'+(X+38)+'" y="'+Y+'" color="'+col+'" font-size="14">→</text>'
+ box(X,Y,name(c),col,i+'-'+(j+1),jazz?62:70,rows===2?27:31,name(c).length>5?13:16)
+ })
+ })
+ paths+='<circle cy="-66" r="66" stroke="#b5ffe8" stroke-dasharray="2 7" opacity=".55" fill="none"/>'
+ box(0,-66,name(center),'#f1fff9','home',112,92,28)
+ svg.innerHTML='<g id="tree">'+paths+nodes+'</g>'
+ transform();$('back').disabled=!historyList.length;$('root').value=center.r;$('quality').value=Object.keys(Q).indexOf(center.q)
+ inspect('home',false)
+}
+function inspect(id,sound){
+ let [i,j]=id.split('-').map(Number),g=groups[i],col=g?g.col:colors[0],all=g&&g.kind===1,arr=all?g.items:null
+ pick=g?g.items[g.kind?Math.max(j-1,0):j]:center
+ let seq=arr||[pick],ns=notes(pick),shared=ns.filter(n=>notes(center).includes(n))
+ svg.querySelectorAll('.sel').forEach(n=>n.classList.remove('sel'));svg.querySelector('[data-id="'+id+'"]').classList.add('sel')
+ $('detail').innerHTML='<small style="color:'+col+'">'+(g?g.title:'Accord central')+'</small><div class="row"><h1>'+name(pick)+'</h1><button class="sp" id="hear">▶ Écouter</button></div><div class="row notes">'+ns.map(n=>'<span class="'+(shared.includes(n)?'same':'')+'">'+N[n]+'</span>').join('')+'</div><p>'+(g?g.desc:'À gauche, les modes. À droite, les substitutions. En bas, clique sur le nom d’une cadence pour écouter sa résolution.')+'</p>'+(all?'<b style="color:'+col+'">'+arr.map(name).join(' → ')+'</b><div class="row"><button id="cad">▶ Cadence</button><button id="addcad">+ Cadence</button></div>':'')+(g&&!all&&name(center)!==name(pick)?'<button id="pair">▶ '+name(center)+' → '+name(pick)+'</button>':'')+'<div class="row actions"><button class="primary" id="add">+ '+name(pick)+'</button><button id="explore" '+(name(pick)===name(center)?'disabled':'')+'>Explorer ↗</button></div>'
+ $('add').onclick=()=>append([pick]);$('explore').onclick=()=>go(pick);$('hear').onclick=()=>listen([pick])
+ if($('pair'))$('pair').onclick=()=>listen([center,pick]);if(all){$('cad').onclick=()=>listen(arr);$('addcad').onclick=()=>append(arr)}
+ neck();if(sound)listen(j===0?seq:[pick])
+}
+function neck(){
+ let strings=[[4,11,7,2,9,4],[4,11,7,2,9,2],[2,9,5,0,7,0],[4,11,7,2,9,4,11]][$('tune').selectedIndex],s='',h=strings.length*21,ns=notes(pick)
+ for(let f=0;f<13;f++){
+ let X=18+f*25
+ s+='<path d="M'+(X+12)+' 10v'+(h-21)+'" stroke="#555e72" stroke-width="'+(f?1:3)+'"/>'
+ if([0,3,5,7,9,12].includes(f))s+='<text x="'+X+'" y="'+(h+9)+'" font-size="14">'+f+'</text>'
+ }
+ strings.forEach((v,k)=>{let Y=10+k*21;s+='<path d="M3 '+Y+'h327" stroke="#636c81" stroke-width="'+(1+k*.2)+'"/>'
+ for(let f=0;f<=12;f++){let n=mod(v+f);if(ns.includes(n))s+='<circle cx="'+(18+f*25)+'" cy="'+Y+'" r="8" fill="'+(n===pick.r?'#89f5ce':'#939fcd')+'"><title>'+N[n]+'</title></circle>'}})
+ $('neck').setAttribute('viewBox','0 0 334 '+(h+22));$('neck').innerHTML=s;$('fret').textContent='Fondamentale en vert · '+strings.slice().reverse().map(v=>N[v]).join(' ')
+}
+$('tune').onchange=neck
+function go(c){if(name(c)===name(center))return;historyList.push(center);center=c;fit();draw()}
+$('root').onchange=$('quality').onchange=()=>go(ch(+$('root').value,Object.keys(Q)[$('quality').value]))
+$('back').onclick=()=>{center=historyList.pop();fit();draw()}
+$('family').onchange=draw;$('help').onclick=()=>$('guide').showModal()
+function transform(){if($('tree'))$('tree').setAttribute('transform','translate('+x+' '+y+') scale('+zoom+')')}
+function fit(){zoom=innerWidth<760?Math.min(2.3,890/innerWidth):1;x=y=0;transform()}
+function magnify(k,p={x:0,y:0}){let z=Math.max(.55,Math.min(5,zoom*k));x=p.x+(x-p.x)*z/zoom;y=p.y+(y-p.y)*z/zoom;zoom=z;transform()}
+function pos(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+$('plus').onclick=()=>magnify(1.24);$('minus').onclick=()=>magnify(.81);$('fit').onclick=fit;svg.onwheel=e=>{e.preventDefault();magnify(e.deltaY<0?1.12:.89,pos(e))}
+let drag,moved
+svg.onpointerdown=e=>{drag=pos(e);moved=false;e.target.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(!drag)return;let p=pos(e);if(!moved&&Math.hypot(p.x-drag.x,p.y-drag.y)<5)return;moved=true;x+=p.x-drag.x;y+=p.y-drag.y;drag=p;transform()}
+svg.onpointerup=svg.onpointercancel=()=>drag=null
+svg.onclick=e=>{let n=e.target.closest('.node');if(n&&!moved)inspect(n.dataset.id,true)}
+svg.ondblclick=e=>{if(e.target.closest('.node')&&!moved)go(pick)}
+svg.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.id)inspect(e.target.dataset.id,true)}
+let audio,bus,timers=[]
+function voicings(list){
+ let prev=[]
+ return list.map(c=>{
+ let best,score=Infinity,ns=notes(c)
+ for(let base=48;base<=64;base++){
+ let v=ns.map(n=>base+mod(n-base)).sort((a,b)=>a-b)
+ let cost=v.reduce((s,n,i)=>s+(prev.length?Math.abs(n-prev[Math.round(i*(prev.length-1)/(v.length-1))]):Math.abs(n-61))+.12*Math.abs(n-61),0)
+ if(cost<score){best=v;score=cost}}
+ prev=best;return [36+c.r,...best]})
+}
+function bpm(){return Math.max(30,Math.min(260,+$('tempo').value||96))}
+let output,room,verb,live=[]
+function setup(){
+ if(audio)return
+ audio=new (window.AudioContext||window.webkitAudioContext)()
+ output=audio.createGain();output.gain.value=+$('volume').value/100
+ let comp=audio.createDynamicsCompressor();comp.threshold.value=-15;comp.ratio.value=3;comp.attack.value=.008;comp.release.value=.2
+ comp.connect(output);output.connect(audio.destination)
+ room=audio.createConvolver()
+ let sr=audio.sampleRate,impulse=audio.createBuffer(2,Math.floor(sr*1.35),sr)
+ for(let j=0;j<2;j++){let a=impulse.getChannelData(j);for(let i=sr*.018|0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-5*i/sr)}
+ room.buffer=impulse;verb=audio.createGain();verb.gain.value=.165;room.connect(verb);verb.connect(comp)
+ output.dry=comp
+}
+$('volume').oninput=()=>{if(output)output.gain.setTargetAtTime(+$('volume').value/100,audio.currentTime,.015)}
+$('instrument').onchange=()=>listen([pick])
+function stop(){
+ timers.forEach(clearTimeout);timers=[]
+ $('play').disabled=!track.length;if(bus){let t=audio.currentTime;bus.gain.setTargetAtTime(.0001,t,.016);live.forEach(o=>{try{o.stop(t+.08)}catch{}});live=[];let old=bus;setTimeout(()=>old.disconnect(),140);bus=null}
+ $('play').textContent='▶ Lire';document.querySelectorAll('.playing').forEach(n=>n.classList.remove('playing'))
+}
+function note(m,start,end,index,instr){
+ let freq=440*2**((m-69)/12),ep=instr===0,ny=instr===2,
+ harmonics=ep?[[1,1,2.45],[2,.23,.82],[3,.09,.39],[4,.045,.21],[6.96,.11,.095],[1.0018,.25,1.6]]:
+ ny?[[1,1,1.42],[2,.53,.65],[3,.26,.49],[4,.09,.32],[5,.12,.25],[6,.09,.18],[7,.05,.14],[9,.04,.1]]:
+ [[1,1,2.2],[1.0018,.46,1.52],[2,.45,1.3],[3,.19,.86],[4,.14,.66],[5,.09,.46],[6,.046,.3],[8,.055,.22],[11,.034,.14]]
+ let pan=audio.createStereoPanner();pan.pan.value=Math.max(-.32,Math.min(.32,(m-56)/65));pan.connect(bus)
+ let level=(index?.094:.106)*(ep?1.23:ny?1:.82)*(1+Math.sin(m*7)*.035)
+ for(let [h,v,dec] of harmonics){
+ let o=audio.createOscillator(),a=audio.createGain(),f=freq*h*(ep?1:Math.sqrt(1+(ny?.00002:.00009)*h*h)),attack=ny?.003:ep?.009:.005
+ o.frequency.setValueAtTime(f*(ny?1.006:1.001),start);o.frequency.exponentialRampToValueAtTime(f,start+.055)
+ let tau=dec*Math.pow(200/freq,.22),peak=level*v,rel=Math.max(start+attack+.01,end)
+ a.gain.setValueAtTime(0,start);a.gain.linearRampToValueAtTime(peak,start+attack)
+ a.gain.exponentialRampToValueAtTime(Math.max(.000001,peak*Math.exp(-(rel-start)/tau)),rel)
+ a.gain.setTargetAtTime(0,rel+.001,ny?.052:.084)
+ o.connect(a);a.connect(pan);o.start(start);o.stop(rel+.51);live.push(o)
+ }
+}
+function listen(list,full=false){
+ stop();setup();audio.resume();bus=audio.createGain();bus.connect(output.dry);bus.connect(room)
+ let dur=full?60/bpm()*$('beats').value:list.length>1?1.12:2.35,instr=$('instrument').selectedIndex,base=audio.currentTime+.045
+ $('play').textContent='■ Stop';$('play').disabled=false
+ let vs=voicings(list)
+ function schedule(i){
+ let t=base+i*dur
+ if(full)timers.push(setTimeout(()=>{document.querySelector('.playing')?.classList.remove('playing');let b=$('track').children[i];b?.classList.add('playing');if(b)$('track').scrollLeft=b.offsetLeft-$('track').offsetLeft-50},Math.max(0,(t-audio.currentTime)*1000)))
+ vs[i].forEach((m,k)=>note(m,t+k*Math.min(instr===2?.017:.005,dur/14),t+dur*.97,k,instr))
+ if(i+1<vs.length)timers.push(setTimeout(()=>schedule(i+1),Math.max(0,(t+dur-audio.currentTime-.22)*1000)))
+ }
+ schedule(0);timers.push(setTimeout(()=>{stop();$('play').disabled=!track.length},1000*(dur*list.length+.52)))
+}
+function append(seq){track.push(...seq);render();$('track').scrollLeft=$('track').scrollWidth}
+function render(){
+ stop();$('track').innerHTML=track.map(c=>'<button>'+name(c)+'</button>').join('')
+ Array.from($('track').children).forEach((b,i)=>b.onclick=()=>listen([track[i]]))
+ for(let id of ['undo','clear','midi','play'])$(id).disabled=!track.length
+ try{localStorage.setItem('fractale-v1',JSON.stringify(track))}catch{}
+}
+$('play').onclick=()=>bus?stop():listen(track,true)
+$('undo').onclick=()=>{track.pop();render()};$('clear').onclick=()=>{track=[];render()}
+function midi(){
+ let t=Math.round(6e7/bpm()),data=[0,255,81,3,t>>16,t>>8&255,t&255],ticks=480*$('beats').value
+ for(let v of voicings(track)){
+ v.forEach(n=>data.push(0,144,n,82));v.forEach((n,i)=>data.push(...(i?[0]:[128+(ticks>>7),ticks&127]),128,n,0))}
+ data.push(0,255,47,0);let l=data.length
+ return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,l>>>24,l>>16&255,l>>8&255,l&255,...data])
+}
+$('midi').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([midi()],{type:'audio/midi'}));a.download='Fractale.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+try{track=JSON.parse(localStorage.getItem('fractale-v1')||'[]').filter(c=>Number.isInteger(c.r)&&N[c.r]&&Object.hasOwn(Q,c.q))}catch{}
+fit();draw();render()
+</script></html>
