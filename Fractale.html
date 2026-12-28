@@ -23,7 +23,26 @@
 <div class="row sp"><select id="root" aria-label="Fondamentale"></select><select id="quality" aria-label="Qualité"></select><button id="help" aria-label="Aide">?</button></div></header>
 <main><section class="map"><svg id="graph" viewBox="-622 -426 1244 852"></svg><div class="bar"><button id="minus">−</button><button id="fit">Centrer</button><button id="plus">+</button></div><div class="hint">Clic pour écouter · Double-clic pour explorer</div></section>
 <aside><div id="detail"></div><section id="diato"></section><section id="routes" hidden></section><div id="guitar"><hr><div class="row" style="margin:16px 0 6px"><small>Guitare</small><select id="tune" class="sp"><option>Standard</option><option>Drop D</option><option>Drop C</option><option>7 cordes</option></select></div><svg id="neck"></svg><p id="fret"></p></div></aside></main>
-<footer><div class="row"><small>Progression</small><button id="play" class="primary">▶ Lire</button><label><input type="number" id="tempo" min="30" max="260" value="96"> BPM</label><select id="beats" aria-label="Temps par accord"><option value="4">4 temps</option><option value="2">2 temps</option><option value="1">1 temps</option></select><button id="undo" class="sp">Annuler</button><button id="clear">Vider</button><button id="midi">↓ MIDI</button></div><div id="track"></div></footer>
+<footer><div class="row"><small>Progression</small><button id="voiceOpen">Conduite des voix</button><button id="sixOpen">Sixtes</button><button id="play" class="primary">▶ Lire</button><label><input type="number" id="tempo" min="30" max="260" value="96"> BPM</label><select id="beats" aria-label="Temps par accord"><option value="4">4 temps</option><option value="2">2 temps</option><option value="1">1 temps</option></select><button id="undo" class="sp">Annuler</button><button id="clear">Vider</button><button id="midi">↓ MIDI</button></div><div id="track"></div></footer>
+<style>
+#harmony{width:min(740px,96vw);max-width:96vw;max-height:90dvh;padding:20px;overscroll-behavior:contain}
+#harmony h2{font-size:21px;margin:0}#harmony .row{margin-bottom:14px}
+#harmony p{font-size:14px;margin:10px 0}#harmony button[aria-pressed=true]{color:#111520;background:#89f5ce}
+#harmony table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
+#harmony td,#harmony th{padding:10px 5px;border-bottom:1px solid #323b50;white-space:nowrap}
+#harmony th{color:#c9d5ff}#harmony .fixed{color:#89f5ce}#harmony .rise{color:#ffd094}#harmony .fall{color:#a9c6ff}
+#voiceGrid{overflow:auto;margin:12px 0 18px}
+#harmony select{max-width:100%}#harmony label{display:grid;gap:5px}
+#shortlist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}#shortlist button{padding:6px 10px}
+</style>
+<dialog id="harmony" aria-labelledby="hTitle">
+<div class="row"><h2 id="hTitle"></h2><button class="sp" id="hClose" aria-label="Fermer">✕</button></div>
+<div id="hControls"></div>
+<p id="hIntro"></p><div id="shortlist"></div>
+<strong id="hResult"></strong><div id="voiceGrid"></div>
+<div class="row"><button class="primary" id="hPlay">▶ Écouter</button><button id="hStop">■ Stop</button><button id="hMidi">↓ MIDI</button><button id="hAdd">+ Enchaînement</button></div>
+<p id="hNotes"></p>
+</dialog>
 <dialog id="guide"><strong>Explorer la fractale</strong><p>Choisis la fondamentale et la qualité en haut. À gauche, chaque branche harmonise une gamme sur cette fondamentale. Clique sur le nom du mode pour entendre sa gamme sur une pédale de tonique et lire sa description. Les colonnes I à VII indiquent les positions dans le mode. En automatique, un accord de trois notes affiche les triades, les accords plus riches affichent les septièmes. Le mineur mélodique est la forme ascendante utilisée en jazz.</p><p>En bas à droite, les cadences se lisent de gauche à droite. Clique sur leur titre pour écouter les trois accords. À droite, les substitutions proposent des réharmonisations du centre. Essaie G7 pour travailler les dominantes.</p><p>Clique sur un accord pour écouter. Double-clique ou utilise « Explorer » pour déployer ses propres branches. Déplace la carte en la faisant glisser et zoome à la molette.</p><p>Dans le panneau diatonique, les deux voisins par tierce appartiennent à la gamme indiquée. Les notes communes sont inscrites sous chaque accord. Leur fonction peut changer selon la mélodie. Le menu Résolutions permet de comparer le V7 au VII diminué ou demi-diminué. Les degrés iii et vi sont ceux du majeur de référence. Le i propose sa parallèle mineure. Sur un accord enrichi, les substitutions se basent sur les triades ou septièmes de référence.</p><p>La substitution tritonique remplace la dominante par un accord 7 situé à six demi-tons. Les deux accords 7 échangent les rôles de la tierce et de la septième. Par exemple, G7 et D♭7 ont en commun B (C♭) et F. Clique sur V ou Triton pour comparer les chemins vers une même cible. Le substitut proposé est un accord 7 simple, même si la dominante est enrichie. Clique sur une dominante de ta progression pour la remplacer sur place. Annuler restaure la dernière modification.</p><p>Dans les chemins fléchés, clique sur une destination pour écouter toute la branche. Sur une dominante, choisis la résolution majeure ou mineure. Le bouton ↗ recentre la carte sur la destination. « Ajouter » évite de répéter les accords déjà présents à la fin. La flèche en haut à gauche revient au centre précédent.</p><p>Ajoute des accords ou un chemin entier à la progression. Clique sur une case pour l’entendre. Les notes communes sont en vert. Les trois instruments sont synthétisés localement. Le MIDI contient les notes, à jouer avec le son de ton choix. Pour les modes, le manche affiche trois notes par corde. Pars de la tonique en bas sur la corde grave et monte de gauche à droite sur chaque corde. Le motif reste entièrement fretté. Pour les accords, le manche affiche toutes les positions sur 12 cases. La fiche respecte l’orthographe de la gamme. Les boutons d’accords utilisent des équivalents avec bémols. Sur le manche, le vert indique la fondamentale. L’export MIDI reprend le tempo et les renversements de la lecture.</p><button class="primary" onclick="this.parentNode.close()">Compris</button></dialog>
 <script>
 const $=id=>document.getElementById(id),N='C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' '),mod=n=>(n%12+12)%12,
@@ -458,11 +477,11 @@ function note(m,start,end,index,instr){
  o.connect(a);a.connect(pan);o.start(start);o.stop(rel+.51);live.push(o)
  }
 }
-function listen(list,full=false){
+function listen(list,full=false,custom=null){
  stop();setup();audio.resume();bus=audio.createGain();bus.connect(output.dry);bus.connect(room)
- let dur=full?60/bpm()*$('beats').value:list.length>1?1.12:2.35,instr=$('instrument').selectedIndex,base=audio.currentTime+.045
+ let dur=(full||custom)?60/bpm()*$('beats').value:list.length>1?1.12:2.35,instr=$('instrument').selectedIndex,base=audio.currentTime+.045
  $('play').textContent='■ Stop';$('play').disabled=false
- let vs=voicings(list)
+ let vs=custom||voicings(list)
  function schedule(i){
  let t=base+i*dur
  if(full)timers.push(setTimeout(()=>{document.querySelector('.playing')?.classList.remove('playing');let b=$('track').children[i];b?.classList.add('playing');if(b)$('track').scrollLeft=b.offsetLeft-$('track').offsetLeft-50},Math.max(0,(t-audio.currentTime)*1000)))
@@ -483,14 +502,146 @@ function render(){
 }
 $('play').onclick=()=>bus?stop():listen(track,true)
 $('undo').onclick=()=>{if(edits.length)track=edits.pop();else track.pop();render();inspect('home',false)};$('clear').onclick=()=>{rememberTrack();track=[];render();inspect('home',false)}
-function midi(){
+function midi(custom=null){
  let t=Math.round(6e7/bpm()),data=[0,255,81,3,t>>16,t>>8&255,t&255],ticks=480*$('beats').value
- for(let v of voicings(track)){
+ for(let v of (custom||voicings(track))){
  v.forEach(n=>data.push(0,144,n,82));v.forEach((n,i)=>data.push(...(i?[0]:[128+(ticks>>7),ticks&127]),128,n,0))}
  data.push(0,255,47,0);let l=data.length
  return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,l>>>24,l>>16&255,l>>8&255,l&255,...data])
 }
 $('midi').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([midi()],{type:'audio/midi'}));a.download='Fractale.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 try{track=JSON.parse(localStorage.getItem('fractale-v1')||'[]').filter(c=>Number.isInteger(c.r)&&N[c.r]&&Object.hasOwn(Q,c.q))}catch{}
+// Analyse indépendante des renversements utilisés par le séquenceur.
+function closestVoices(from,to){
+ const count=Math.max(notes(from).length,notes(to).length)
+ const first=48+from.r
+ const start=Q[from.q].map(v=>first+v)
+ for(let n=first+12;start.length<count;n++)if(notes(from).includes(mod(n))&&!start.includes(n))start.push(n)
+ start.sort((a,b)=>a-b)
+ const pcs=notes(to),pool=[]
+ for(let n=start[0]-12;n<=start.at(-1)+12;n++)if(pcs.includes(mod(n)))pool.push(n)
+ let best=null
+ function search(row,cost,held,peak,index){
+  if(best&&cost>best.cost)return
+  let missing=pcs.filter(n=>!row.some(m=>mod(m)===n))
+  if(missing.length>count-row.length)return
+  if(row.length===count){
+   if(!best||cost<best.cost||held>best.held||held===best.held&&peak<best.peak)best={start,end:row,cost,held,peak}
+   return
+  }
+  for(let i=index;i<=pool.length-count+row.length;i++){
+   let diff=Math.abs(pool[i]-start[row.length])
+   search([...row,pool[i]],cost+diff,held+Number(!diff),Math.max(peak,diff),i+1)
+  }
+ }
+ search([],0,0,0,0)
+ return best
+}
+function sixthExample(r,minor,type){
+ const t=48+mod(r+6)-6,third=minor?3:4
+ const n=spell(r,[0,1,third,5,7,8,11]),sharp4=spell(r,[0,2,third,6,7,8,11])[3]
+ const ii=spell(r,[0,2,third,5,7,8,11])[1]
+ const root=N[r],target=root+(minor?'m':''),v=n[4]
+ const initial=[
+  ['N⁶ · '+n[1]+'/'+n[3],[-7,8,13,17],[n[3],n[5],n[1],n[3]],'La napolitaine est le ♭II majeur au premier renversement. Sa basse monte de 4 à 5. Le ♭2 descend vers 1 puis vers la sensible.'],
+  ['Fr⁺⁶',[-4,12,14,18],[n[5],root,ii,sharp4],'La sixte française contient ♭6, 1, 2 et ♯4. Le degré 2 reste en place sur la dominante.'],
+  ['Ger⁺⁶',[-4,12,15,18],[n[5],root,spell(r,[0,2,3,5,7,8,11])[2],sharp4],'La sixte allemande contient ♭6, 1, ♭3 et ♯4. Le passage par le six-quatre cadentiel évite les quintes parallèles de la résolution directe.']
+ ][type]
+ let chords=[]
+ function add(label,offsets,labels){chords.push({label,pitches:offsets.map(x=>t+x),labels})}
+ add(...initial)
+ if(type===0){
+ add(target+'/'+v+' · ⁶₄',[-5,7,12,12+third],[v,v,root,n[2]])
+ add(v,[-5,7,11,14],[v,v,n[6],ii])
+ add(target,[0,7,12,12+third],[root,v,root,n[2]])
+ }else{
+ if(type===2)add(target+'/'+v+' · ⁶₄',[-5,12,12+third,19],[v,root,n[2],v])
+ add(v,[-5,11,14,19],[v,n[6],ii,v])
+ add(target,[0,12,12+third,19],[root,root,n[2],v])
+ }
+ return {chords,description:initial[3]+(type?' '+n[5]+' descend et '+sharp4+' monte vers '+v+', à une octave de distance.':'')}
+}
+let exact=[],pair=[]
+function showVoices(chords){
+ exact=chords.map(c=>c.pitches)
+ let table='<table><thead><tr><th>Voix</th>'+chords.map(c=>'<th>'+c.label+'</th>').join('')+'</tr></thead><tbody>'
+ for(let i=exact[0].length-1;i>=0;i--){
+ table+='<tr><th>'+(i?i+1:'Basse')+'</th>'
+ chords.forEach(({pitches,labels},j)=>{
+ let p=pitches[i],d=j?p-exact[j-1][i]:0,n=labels?labels[i]:N[mod(p)]
+ let oct=Math.floor(p/12)-1+(n.startsWith('B♯')?-1:n.startsWith('C♭')?1:0)
+ table+='<td class="'+(!j?'':d>0?'rise':d<0?'fall':'fixed')+'">'+(j?(d>0?'↑'+d:d<0?'↓'+(-d):'=')+' · ':'')+n+oct+'</td>'
+ })
+ table+='</tr>'
+ }
+ $('voiceGrid').innerHTML=table+'</tbody></table>'
+ $('hNotes').textContent='↑ et ↓ indiquent les demi-tons parcourus. = indique une note tenue à la même hauteur. La lecture et le MIDI de cette fenêtre utilisent les hauteurs du tableau.'+(pair.length?' « + Enchaînement » ajoute les symboles au séquenceur, qui choisit ses propres renversements.':'')
+ $('hAdd').hidden=!pair.length
+}
+function fillSelect(id,labels,value){
+ $(id).replaceChildren(...labels.map((label,i)=>new Option(label,i)))
+ $(id).value=value
+}
+function voicePanel(){
+ $('hTitle').textContent='Conduite des voix'
+ $('hControls').innerHTML='<div class="row"><label>Départ<select id="voiceFrom"></select></label><label>Arrivée<select id="voiceTo"></select></label></div>'
+ const all=N.flatMap((_,r)=>Object.keys(Q).map(q=>ch(r,q)))
+ const index=c=>all.findIndex(a=>name(a)===name(c))
+ function update(){
+ let a=all[+$('voiceFrom').value],b=all[+$('voiceTo').value],best=closestVoices(a,b)
+ pair=[a,b]
+ $('hResult').textContent=name(a)+' → '+name(b)+' · '+best.cost+' demi-ton'+(best.cost===1?'':'s')+' au total'
+ $('hIntro').textContent='Départ en position fondamentale. Les propositions classent les accords de même taille par déplacement total minimal, sans croisement. Si la taille change, une ou plusieurs notes sont doublées à l’octave.'
+ showVoices([{label:name(a),pitches:best.start},{label:name(b),pitches:best.end}])
+ }
+ function refresh(auto){
+ let a=all[+$('voiceFrom').value]
+ let near=all.filter(b=>name(a)!==name(b)&&notes(a).length===notes(b).length).map(b=>({b,...closestVoices(a,b)})).sort((a,b)=>a.cost-b.cost||b.held-a.held||a.peak-b.peak).slice(0,6)
+ $('shortlist').replaceChildren(...near.map(o=>{
+ let btn=document.createElement('button');btn.textContent=name(o.b)+' · '+o.cost+' dt'
+ btn.onclick=()=>{$('voiceTo').value=index(o.b);update();$('hPlay').click()}
+ return btn
+ }))
+ if(auto)$('voiceTo').value=index(near[0].b)
+ update()
+ }
+ fillSelect('voiceFrom',all.map(name),index(center))
+ fillSelect('voiceTo',all.map(name),index(pick))
+ if(track.length>1){
+ let select=document.createElement('select')
+ select.setAttribute('aria-label','Enchaînement de la progression')
+ select.add(new Option('Analyser la progression…',''))
+ track.slice(1).forEach((c,i)=>select.add(new Option((i+1)+' · '+name(track[i])+' → '+name(c),i)))
+ select.onchange=()=>{
+ if(!select.value)return
+ let i=+select.value
+ $('voiceFrom').value=index(track[i]);$('voiceTo').value=index(track[i+1]);refresh(false)
+ }
+ $('hControls').appendChild(select)
+ }
+ $('voiceFrom').onchange=()=>refresh(true);$('voiceTo').onchange=update
+ refresh(name(center)===name(pick))
+ $('harmony').showModal()
+}
+function sixthPanel(){
+ pair=[]
+ $('hTitle').textContent='Sixtes et résolutions'
+ $('shortlist').replaceChildren()
+ $('hControls').innerHTML='<div class="row"><label>Tonique<select id="sixRoot"></select></label><label>Mode<select id="sixMode"><option>Majeur</option><option>Mineur</option></select></label><label>Accord<select id="sixType"><option>Napolitaine</option><option>Française</option><option>Allemande</option></select></label></div>'
+ fillSelect('sixRoot',N,center.r);$('sixMode').selectedIndex=Number(Q[center.q].includes(3))
+ function update(){
+ let s=sixthExample(+$('sixRoot').value,$('sixMode').selectedIndex,$('sixType').selectedIndex)
+ $('hIntro').textContent=s.description
+ $('hResult').textContent=s.chords.map(c=>c.label).join(' → ')
+ showVoices(s.chords)
+ }
+ for(let id of ['sixRoot','sixMode','sixType'])$(id).onchange=update
+ update();$('harmony').showModal()
+}
+$('voiceOpen').onclick=voicePanel;$('sixOpen').onclick=sixthPanel
+$('hClose').onclick=()=>$('harmony').close();$('harmony').onclose=stop
+$('hPlay').onclick=()=>listen(exact,false,exact);$('hStop').onclick=stop
+$('hAdd').onclick=()=>{append(pair);$('harmony').close()}
+$('hMidi').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([midi(exact)],{type:'audio/midi'}));a.download='Fractale-voix.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 fit();draw();render()
 </script></html>
