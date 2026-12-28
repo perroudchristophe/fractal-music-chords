@@ -16,14 +16,15 @@
 #diato,#cadences{border-top:1px solid var(--edge);padding-top:10px}#diato p{font-size:13px;line-height:1.4;margin:5px 0 8px}#choices,#arrivals{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.candidate{display:grid;grid-template-columns:1fr auto;gap:4px;text-align:center;font-size:13px;color:var(--dim)}.candidate .try,.candidate div{grid-column:1/-1}.candidate .try{color:var(--mint)}#diato button,#origin{font-size:13px;padding:7px 5px}#origin{margin-left:auto;max-width:100%}#arrivals{margin:8px 0}#arrivals [aria-pressed=true]{background:#ffcf86;color:#141721}#moveEnding{margin-left:auto}
 @media(min-width:1101px){main{grid-template-columns:minmax(0,1fr) 330px}aside{scrollbar-color:#54647e #111520}}
 @media(min-width:761px) and (max-width:1100px){#routes{grid-row:auto;grid-column:auto}}
+#neck.pattern{max-height:none;width:100%;max-width:390px;display:block;margin:auto}#neck.pattern + p{font-size:13px;margin-top:4px}
 </style>
 <header><button id="back" title="Accord central précédent">← Retour</button><div class="row"><svg width="34" height="36" viewBox="-20 -20 40 40" id="logo"></svg><strong>Fractale</strong></div>
 <select id="instrument" aria-label="Instrument"><option>Piano électrique</option><option>Piano feutré</option><option>Guitare nylon</option></select><label class="row">Volume <input type="range" id="volume" value="78" aria-label="Volume"></label><select id="family" aria-label="Harmonisation"></select>
 <div class="row sp"><select id="root" aria-label="Fondamentale"></select><select id="quality" aria-label="Qualité"></select><button id="help" aria-label="Aide">?</button></div></header>
 <main><section class="map"><svg id="graph" viewBox="-622 -426 1244 852"></svg><div class="bar"><button id="minus">−</button><button id="fit">Centrer</button><button id="plus">+</button></div><div class="hint">Clic pour écouter · Double-clic pour explorer</div></section>
-<aside><div id="detail"></div><section id="diato"></section><section id="routes" hidden></section><div><hr><div class="row" style="margin:16px 0 6px"><small>Guitare</small><select id="tune" class="sp"><option>Standard</option><option>Drop D</option><option>Drop C</option><option>7 cordes</option></select></div><svg id="neck"></svg><p id="fret"></p></div></aside></main>
+<aside><div id="detail"></div><section id="diato"></section><section id="routes" hidden></section><div id="guitar"><hr><div class="row" style="margin:16px 0 6px"><small>Guitare</small><select id="tune" class="sp"><option>Standard</option><option>Drop D</option><option>Drop C</option><option>7 cordes</option></select></div><svg id="neck"></svg><p id="fret"></p></div></aside></main>
 <footer><div class="row"><small>Progression</small><button id="play" class="primary">▶ Lire</button><label><input type="number" id="tempo" min="30" max="260" value="96"> BPM</label><select id="beats" aria-label="Temps par accord"><option value="4">4 temps</option><option value="2">2 temps</option><option value="1">1 temps</option></select><button id="undo" class="sp">Annuler</button><button id="clear">Vider</button><button id="midi">↓ MIDI</button></div><div id="track"></div></footer>
-<dialog id="guide"><strong>Explorer la fractale</strong><p>Choisis la fondamentale et la qualité en haut. À gauche, chaque branche harmonise une gamme sur cette fondamentale. Clique sur le nom du mode pour entendre sa gamme sur une pédale de tonique et lire sa description. Les colonnes I à VII indiquent les positions dans le mode. En automatique, un accord de trois notes affiche les triades, les accords plus riches affichent les septièmes. Le mineur mélodique est la forme ascendante utilisée en jazz.</p><p>En bas à droite, les cadences se lisent de gauche à droite. Clique sur leur titre pour écouter les trois accords. À droite, les substitutions proposent des réharmonisations du centre. Essaie G7 pour travailler les dominantes.</p><p>Clique sur un accord pour écouter. Double-clique ou utilise « Explorer » pour déployer ses propres branches. Déplace la carte en la faisant glisser et zoome à la molette.</p><p>Dans le panneau diatonique, les deux voisins par tierce appartiennent à la gamme indiquée. Les notes communes sont inscrites sous chaque accord. Leur fonction peut changer selon la mélodie. Le menu Résolutions permet de comparer le V7 au VII diminué ou demi-diminué. Les degrés iii et vi sont ceux du majeur de référence. Le i propose sa parallèle mineure. Sur un accord enrichi, les substitutions se basent sur les triades ou septièmes de référence.</p><p>La substitution tritonique remplace la dominante par un accord 7 situé à six demi-tons. Les deux accords 7 échangent les rôles de la tierce et de la septième. Par exemple, G7 et D♭7 ont en commun B (C♭) et F. Clique sur V ou Triton pour comparer les chemins vers une même cible. Le substitut proposé est un accord 7 simple, même si la dominante est enrichie. Clique sur une dominante de ta progression pour la remplacer sur place. Annuler restaure la dernière modification.</p><p>Dans les chemins fléchés, clique sur une destination pour écouter toute la branche. Sur une dominante, choisis la résolution majeure ou mineure. Le bouton ↗ recentre la carte sur la destination. « Ajouter » évite de répéter les accords déjà présents à la fin. La flèche en haut à gauche revient au centre précédent.</p><p>Ajoute des accords ou un chemin entier à la progression. Clique sur une case pour l’entendre. Les notes communes sont en vert. Les trois instruments sont synthétisés localement. Le MIDI contient les notes, à jouer avec le son de ton choix. Le manche montre toutes les positions des notes sur 12 cases. La fiche respecte l’orthographe de la gamme. Les boutons d’accords utilisent des équivalents avec bémols. Sur le manche, le vert indique la fondamentale. L’export MIDI reprend le tempo et les renversements de la lecture.</p><button class="primary" onclick="this.parentNode.close()">Compris</button></dialog>
+<dialog id="guide"><strong>Explorer la fractale</strong><p>Choisis la fondamentale et la qualité en haut. À gauche, chaque branche harmonise une gamme sur cette fondamentale. Clique sur le nom du mode pour entendre sa gamme sur une pédale de tonique et lire sa description. Les colonnes I à VII indiquent les positions dans le mode. En automatique, un accord de trois notes affiche les triades, les accords plus riches affichent les septièmes. Le mineur mélodique est la forme ascendante utilisée en jazz.</p><p>En bas à droite, les cadences se lisent de gauche à droite. Clique sur leur titre pour écouter les trois accords. À droite, les substitutions proposent des réharmonisations du centre. Essaie G7 pour travailler les dominantes.</p><p>Clique sur un accord pour écouter. Double-clique ou utilise « Explorer » pour déployer ses propres branches. Déplace la carte en la faisant glisser et zoome à la molette.</p><p>Dans le panneau diatonique, les deux voisins par tierce appartiennent à la gamme indiquée. Les notes communes sont inscrites sous chaque accord. Leur fonction peut changer selon la mélodie. Le menu Résolutions permet de comparer le V7 au VII diminué ou demi-diminué. Les degrés iii et vi sont ceux du majeur de référence. Le i propose sa parallèle mineure. Sur un accord enrichi, les substitutions se basent sur les triades ou septièmes de référence.</p><p>La substitution tritonique remplace la dominante par un accord 7 situé à six demi-tons. Les deux accords 7 échangent les rôles de la tierce et de la septième. Par exemple, G7 et D♭7 ont en commun B (C♭) et F. Clique sur V ou Triton pour comparer les chemins vers une même cible. Le substitut proposé est un accord 7 simple, même si la dominante est enrichie. Clique sur une dominante de ta progression pour la remplacer sur place. Annuler restaure la dernière modification.</p><p>Dans les chemins fléchés, clique sur une destination pour écouter toute la branche. Sur une dominante, choisis la résolution majeure ou mineure. Le bouton ↗ recentre la carte sur la destination. « Ajouter » évite de répéter les accords déjà présents à la fin. La flèche en haut à gauche revient au centre précédent.</p><p>Ajoute des accords ou un chemin entier à la progression. Clique sur une case pour l’entendre. Les notes communes sont en vert. Les trois instruments sont synthétisés localement. Le MIDI contient les notes, à jouer avec le son de ton choix. Pour les modes, le manche affiche trois notes par corde. Pars de la tonique en bas sur la corde grave et monte de gauche à droite sur chaque corde. Le motif reste entièrement fretté. Pour les accords, le manche affiche toutes les positions sur 12 cases. La fiche respecte l’orthographe de la gamme. Les boutons d’accords utilisent des équivalents avec bémols. Sur le manche, le vert indique la fondamentale. L’export MIDI reprend le tempo et les renversements de la lecture.</p><button class="primary" onclick="this.parentNode.close()">Compris</button></dialog>
 <script>
 const $=id=>document.getElementById(id),N='C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' '),mod=n=>(n%12+12)%12,
 Q={'':[0,4,7],m:[0,3,7],maj7:[0,4,7,11],m7:[0,3,7,10],7:[0,4,7,10],'ø7':[0,3,6,10],'°':[0,3,6],'°7':[0,3,6,9],'+':[0,4,8],'mMaj7':[0,3,7,11],'+maj7':[0,4,8,11],6:[0,4,7,9],m6:[0,3,7,9],9:[0,4,7,10,14],m9:[0,3,7,10,14],maj9:[0,4,7,11,14],'7♭9':[0,4,7,10,13],'7♯9':[0,4,7,10,15],'7♯11':[0,4,7,10,18],13:[0,4,10,14,21],'7sus4':[0,5,7,10],sus2:[0,2,7],sus4:[0,5,7]},
@@ -336,8 +337,52 @@ function inspect(id,sound,external,trackIndex=-1){
  }
  neck();if(sound){if(showScale)scalePlay(g);else listen(j===0?seq:[pick])}
 }
+// Cordes graves vers aiguës, hauteurs absolues (MIDI).
+const tunings=[[40,45,50,55,59,64],[38,45,50,55,59,64],[36,43,48,53,57,62],[35,40,45,50,55,59,64]]
+function threePerString(open,tonic,steps){
+ let start=open[0]+mod(tonic-open[0])
+ const rows=open.map((pitch,string)=>[0,1,2].map(offset=>{
+  const i=3*string+offset, degree=i%7
+  return {degree,fret:start+12*Math.floor(i/7)+steps[degree]-pitch}
+ }))
+ // Placer toute la forme une octave plus haut si elle dépasse le sillet.
+ if(rows.some(row=>row[0].fret<=0))rows.flat().forEach(note=>note.fret+=12)
+ return rows
+}
+function drawScale(open,g){
+ const rows=threePerString(open,center.r,g.steps)
+ const frets=rows.flat().map(n=>n.fret),first=Math.min(...frets),last=Math.max(...frets)
+ const board=$('neck'),left=30,step=34,h=step*rows.length,w=350,dx=(w-left-4)/(last-first+1)
+ const label=(x,y,t,color='#c6d0e5',size=15)=>'<text x="'+x+'" y="'+y+'" color="'+color+'" font-size="'+size+'" font-weight="600">'+t+'</text>'
+ let art=''
+ for(let f=first;f<=last+1;f++){
+  const x=left+(f-first)*dx
+  art+='<path d="M'+x+' 17V'+(h-17)+'" stroke="#505b73" stroke-width="'+(f===1?4:1.5)+'"/>'
+  if(f<=last)art+=label(x+dx/2,h+6,f,f%12===0?'#89f5ce':'#c6d0e5')
+ }
+ rows.forEach((notes,k)=>{
+  const y=h-17-k*step
+  art+=label(12,y,N[mod(open[k])])+'<path d="M'+left+' '+y+'H'+(w-4)+'" stroke="#8692a9" stroke-width="'+(2.6-k*.28)+'"/>'
+  for(const {degree,fret} of notes){
+   let x=left+(fret-first+.5)*dx,t=g.spelled[degree],tip='Corde '+(open.length-k)+' · case '+fret+' · '+t+' · degré '+g.intervals[degree]
+   art+='<g data-string="'+(open.length-k)+'" data-fret="'+fret+'" data-degree="'+degree+'"><title>'+tip+'</title><circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(degree?'#b2c3ef':'#89f5ce')+'"/>'+label(x,y,t,'#0a1424',t.length===3?12:16)+'</g>'
+  }
+ })
+ board.setAttribute('viewBox','0 0 '+w+' '+(h+20))
+ board.setAttribute('aria-label',N[center.r]+' '+g.title+' · trois notes par corde · '+rows.map(row=>row.map(n=>n.fret).join(' ')).join(' / '))
+ board.innerHTML=art
+ $('fret').textContent=N[center.r]+' '+g.title+' · 3 notes par corde · tonique en vert'
+}
 function neck(){
- let strings=[[4,11,7,2,9,4],[4,11,7,2,9,2],[2,9,5,0,7,0],[4,11,7,2,9,4,11]][$('tune').selectedIndex],s='',h=strings.length*21,ns=showScale?activeMode.steps.map(v=>mod(v+center.r)):notes(pick)
+ const open=tunings[$('tune').selectedIndex],board=$('neck'),panel=$('guitar')
+ board.classList.toggle('pattern',showScale)
+ if(showScale){
+  if(panel.previousElementSibling!==$('detail'))$('detail').after(panel)
+  return drawScale(open,activeMode)
+ }
+ if(panel.previousElementSibling!==$('routes'))$('routes').after(panel)
+ board.removeAttribute('aria-label')
+ let strings=open.map(mod).reverse(),s='',h=strings.length*21,ns=notes(pick)
  for(let f=0;f<13;f++){
  let X=18+f*25
  s+='<path d="M'+(X+12)+' 10v'+(h-21)+'" stroke="#555e72" stroke-width="'+(f?1:3)+'"/>'
